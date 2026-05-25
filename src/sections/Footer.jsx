@@ -19,10 +19,10 @@ export default function Footer() {
         <div className="text-center md:text-left">
           <p className="font-display text-xs font-bold tracking-[0.15em] uppercase"
             style={{ color: 'var(--text-muted)' }}>
-            Syafa<span style={{ color: 'var(--text-primary)' }}>.</span>
+            Rafli<span style={{ color: 'var(--text-primary)' }}>.</span>
           </p>
           <p className="text-[11px] mt-1" style={{ color: 'var(--text-muted)' }}>
-            © 2026 Muhammad Syafa Algiffari Firdaus
+            © 2026
           </p>
         </div>
 

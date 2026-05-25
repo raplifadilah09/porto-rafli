@@ -20,7 +20,7 @@ const certificates = [
     title: 'Certificate 1',
     issuer: 'Dicoding JS',
     date: '2024',
-    image: '/images/cert-1.jpg',   // ganti dengan foto sertifikat kamu
+    image: '/images/java.png',
     desc: 'Deskripsi sertifikat pertama. Belajar Dasar Javascript',
   },
   {
@@ -28,7 +28,7 @@ const certificates = [
     title: 'Certificate 2',
     issuer: 'Dicoding Web Dev Dasar',
     date: '2024',
-    image: '/images/cert-2.jpg',
+    image: '/images/web.png',
     desc: 'Deskripsi sertifikat kedua. Belajar Dasar Pemrograman Website',
   },
   {
@@ -36,8 +36,16 @@ const certificates = [
     title: 'Certificate 3',
     issuer: 'K3',
     date: '2024',
-    image: '/images/cert-3.jpg',
+    image: '/images/cert-4.png',
     desc: 'Deskripsi sertifikat ketiga. keselamatan,Kenyamanan dan Keamanan Kerja',
+  },
+  {
+    id: 4,
+    title: 'Certificate 4',
+    issuer: 'IGDX',
+    date: '2024',
+    image: '/images/igdx.jpeg',
+    desc: 'Kelas igdx belajar membuat games ',
   },
 ]
 
@@ -88,7 +96,7 @@ function AboutTab() {
   )
 }
 
-/* ─── CV tab ─── */
+/* ─── CV tab (HANYA SATU, SUDAH DIPERBAIKI) ─── */
 function CVTab() {
   const sections = [
     {
@@ -101,8 +109,8 @@ function CVTab() {
       title: 'Education',
       items: [
         { role: 'SMK Wikrama — Rekayasa Perangkat Lunak', place: 'Bogor', period: 'Current', desc: 'Vocational IT track focused on software engineering and networking.' },
-        { role: 'Pesantren Fathan Mubina', place: 'MTs', period: 'Completed', desc: 'Junior high school with Islamic boarding school curriculum.' },
-        { role: 'SDIT Almadinah Cibinong', place: 'Cibinong, Bogor', period: 'Completed', desc: 'Islamic integrated elementary school.' },
+        { role: 'SMP NEGERI 18 BOGOR', place: 'SMP', period: 'Completed', desc: 'Junior high school.' },
+        { role: 'SD BONDONGAN', place: 'Pahlawan, Bogor', period: 'Completed', desc: 'Islamic integrated elementary school.' },
       ],
     },
     {
@@ -115,14 +123,17 @@ function CVTab() {
     },
   ]
 
+  // GANTI INI: path ke file foto CV di folder public/images/
+  const cvImagePath = '/images/cv.jpg'
+
   return (
     <motion.div {...pageAnim} className="space-y-8">
       {/* Download button */}
       <div className="flex items-center justify-between">
         <p className="text-base" style={{ color: 'var(--text-muted)' }}>
-          Muhammad Syafa Algiffari Firdaus — IT Student & Web Developer
+          rafli fadillah — IT Student & Web Developer
         </p>
-        <a href="/cv.pdf" download
+        <a href={cvImagePath} download="CV_Rafi_Fadillah.jpg"
           className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium transition-all"
           style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border)', color: 'var(--text-secondary)' }}
           onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--border-hover)'; e.currentTarget.style.color = 'var(--text-primary)' }}
@@ -179,7 +190,6 @@ function CertificatesTab() {
             onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-hover)'}
             onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}
           >
-            {/* Certificate image placeholder */}
             <div className="h-36 flex items-center justify-center relative overflow-hidden"
               style={{ background: 'var(--bg-elevated)' }}>
               {cert.image ? (
@@ -187,19 +197,16 @@ function CertificatesTab() {
                   className="w-full h-full object-cover"
                   onError={e => { e.target.style.display = 'none' }} />
               ) : null}
-              {/* Fallback placeholder */}
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2"
                 style={{ background: 'var(--bg-elevated)' }}>
                 <FiAward size={28} style={{ color: 'var(--text-muted)' }} />
                 <p className="text-base" style={{ color: 'var(--text-muted)' }}>Certificate Image</p>
               </div>
-              {/* If image loads, show it on top */}
               {cert.image && (
                 <img src={cert.image} alt={cert.title}
                   className="absolute inset-0 w-full h-full object-cover z-10" />
               )}
             </div>
-
             <div className="p-3">
               <p className="text-xs font-semibold mb-0.5" style={{ color: 'var(--text-primary)' }}>{cert.title}</p>
               <p className="text-base" style={{ color: 'var(--text-muted)' }}>{cert.issuer} · {cert.date}</p>
@@ -208,7 +215,6 @@ function CertificatesTab() {
         ))}
       </div>
 
-      {/* Lightbox */}
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -271,7 +277,6 @@ export default function About() {
       <div className="px-6 md:px-8">
         <SectionLabel number="01" label={t.nav.about} heading={t.whoIAm} />
 
-        {/* Sub-tab nav */}
         <div className="flex items-center gap-1 mb-8 p-1 rounded-xl w-fit"
           style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border)' }}>
           {tabs.map(({ id, label, icon: Icon }) => (
@@ -290,7 +295,6 @@ export default function About() {
           ))}
         </div>
 
-        {/* Tab content */}
         <AnimatePresence mode="wait">
           {activeTab === 'about' && <AboutTab key="about" />}
           {activeTab === 'cv'    && <CVTab    key="cv"    />}
@@ -300,7 +304,3 @@ export default function About() {
     </SectionWrapper>
   )
 }
-
-
-
-

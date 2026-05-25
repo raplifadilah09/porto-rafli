@@ -58,7 +58,7 @@ export default function Navbar() {
         <button onClick={() => go('#hero')}
           className="font-display text-sm font-bold tracking-[0.12em] uppercase transition-colors"
           style={{ color: 'var(--text-primary)' }}>
-          Syafa<span style={{ color: 'var(--text-muted)' }}>.</span>
+          Rafli<span style={{ color: 'var(--text-muted)' }}>.</span>
         </button>
 
         {/* Desktop nav */}

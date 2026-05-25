@@ -13,22 +13,22 @@ const timeline = [
     tags: ['Web Dev', 'Networking', 'RPL'],
   },
   {
-    school: 'Pesantren Fathan Mubina',
-    major: 'MTs / Sekolah Menengah Pertama',
+    school: 'SMPN 18 BOGOR',
+    major: ' Sekolah Menengah Pertama',
     period: 'Completed', current: false,
-    logo: 'https://files.catbox.moe/r34nyw.jpg',
+    logo: 'https://files.catbox.moe/zz1ibg.png',
     logoBg: 'rgba(109,40,217,0.10)',
-    desc: 'Mulai tertarik dunia teknologi sambil menempuh pendidikan berbasis agama.',
-    tags: ['Islamic Studies', 'Boarding School'],
+    desc: 'Mulai tertarik dunia teknologi saat menempuh sekolah menengah pertama.',
+    tags: ['SMP', 'BOGOR'],
   },
   {
-    school: 'SDIT Almadinah Cibinong',
-    major: 'Sekolah Dasar Islam Terpadu · Bogor',
+    school: 'SD BONDONGAN',
+    major: 'Sekolah Dasar · Bogor',
     period: 'Completed', current: false,
-    logo: 'https://files.catbox.moe/kwpewk.png',
+    logo: 'https://files.catbox.moe/2nki25.png',
     logoBg: 'rgba(30,58,138,0.10)',
     desc: 'Fondasi awal pendidikan dan karakter dengan kurikulum terpadu.',
-    tags: ['SDIT', 'Bogor'],
+    tags: ['SD', 'Bogor'],
   },
 ]
 
@@ -133,9 +133,3 @@ export default function Education() {
     </SectionWrapper>
   )
 }
-
-
-
-
-
-

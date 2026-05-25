@@ -15,21 +15,21 @@ const socials = [
   {
     Icon: FiMail,
     label: 'Email',
-    sub: 'firdaussyafa12@gmail.com',
-    href: 'mailto:firdaussyafa12@gmail.com',
+    sub: 'spnwangge@gmail.com',
+    href: 'mailto:spnwangge@gmail.com',
   },
   {
     Icon: FiLinkedin,
     label: 'LinkedIn',
-    sub: 'syafa-algiffari',
-    href: 'https://www.linkedin.com/in/syafa-algiffari-567a48375/',
+    sub: 'Rafli Fadiillah',
+    href: 'https://www.linkedin.com/in/rapli-fadilah-41bb2140a/',
   },
   {
     Icon: FiGithub,
     label: 'GitHub',
-    sub: 'msyafa-alg',
-    href: 'https://github.com/msyafa-alg',
-  },
+    sub: 'rafli-fadillah',
+    href: 'https://github.com/raplifadilah09'
+  }
 ]
 
 export default function Contact() {
@@ -49,8 +49,8 @@ export default function Contact() {
     setError('')
 
     try {
-      // Ambil IP + lokasi pengirim
       let ipInfo = 'Unknown'
+
       try {
         const res = await fetch('https://ipapi.co/json/')
         const data = await res.json()
@@ -68,13 +68,18 @@ export default function Contact() {
           name:       form.name,
           message:    form.message,
           reply_to:   form.email,
-          time:       new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' }),
+          time:       new Date().toLocaleString('id-ID', {
+            dateStyle: 'full',
+            timeStyle: 'short'
+          }),
           ip_address: ipInfo,
         },
         EMAILJS_KEY
       )
+
       setSuccess(true)
       setForm({ name: '', email: '', message: '' })
+
       setTimeout(() => setSuccess(false), 4000)
     } catch (err) {
       setError('Failed to send. Please try again.')
@@ -102,8 +107,11 @@ export default function Contact() {
             {/* FORM */}
             <motion.form
               onSubmit={handleSubmit}
-              className="rounded-2xl p-4 sm:p-6  space-y-4 sm:space-y-5"
-              style={{ border: '1px solid var(--border)', background: 'var(--bg-card)' }}
+              className="rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5"
+              style={{
+                border: '1px solid var(--border)',
+                background: 'var(--bg-card)'
+              }}
             >
 
               {['name', 'email'].map((field) => (
@@ -111,12 +119,15 @@ export default function Contact() {
                   <label className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1.5 block">
                     {field}
                   </label>
+
                   <input
                     type={field === 'email' ? 'email' : 'text'}
                     name={field}
                     value={form[field]}
                     onChange={handleChange}
-                    placeholder={field === 'email' ? 'your@email.com' : 'Your name'}
+                    placeholder={field === 'email'
+                      ? 'your@email.com'
+                      : 'Your name'}
                     className="w-full text-sm px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] 
                     focus:border-[var(--border-hover)] focus:ring-2 focus:ring-[var(--border)] outline-none transition"
                   />
@@ -127,6 +138,7 @@ export default function Contact() {
                 <label className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1.5 block">
                   Message
                 </label>
+
                 <textarea
                   name="message"
                   value={form.message}
@@ -143,7 +155,10 @@ export default function Contact() {
                 disabled={loading}
                 className="w-full py-2.5 sm:py-3 rounded-xl text-sm font-semibold 
                 flex items-center justify-center gap-2 active:scale-95 transition disabled:opacity-60"
-                style={{ background: 'var(--text-primary)', color: 'var(--bg)' }}
+                style={{
+                  background: 'var(--text-primary)',
+                  color: 'var(--bg)'
+                }}
               >
                 <FiSend size={14} />
                 {loading ? t.sending : t.send}
@@ -182,14 +197,21 @@ export default function Contact() {
                       rel="noopener noreferrer"
                       className="flex items-center gap-3 p-2 rounded-xl hover:bg-[var(--bg-elevated)] transition"
                     >
-                      <div className="w-9 h-9 flex items-center justify-center rounded-xl 
-                      bg-[var(--bg-elevated)] border border-[var(--border)]">
+                      <div
+                        className="w-9 h-9 flex items-center justify-center rounded-xl 
+                        bg-[var(--bg-elevated)] border border-[var(--border)]"
+                      >
                         <Icon size={14} />
                       </div>
 
                       <div className="flex flex-col leading-tight">
-                        <span className="text-sm text-[var(--text-primary)]">{label}</span>
-                        <span className="text-xs text-[var(--text-muted)]">{sub}</span>
+                        <span className="text-sm text-[var(--text-primary)]">
+                          {label}
+                        </span>
+
+                        <span className="text-xs text-[var(--text-muted)]">
+                          {sub}
+                        </span>
                       </div>
 
                       <FiArrowUpRight className="ml-auto text-[var(--text-muted)]" />
@@ -202,8 +224,10 @@ export default function Contact() {
               <div className="rounded-2xl p-4 sm:p-6 border border-[var(--border)] bg-[var(--bg-elevated)] ">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="w-2 h-2 bg-[var(--text-secondary)] rounded-full animate-pulse" />
+
                   <span className="text-xs text-[var(--text-secondary)] uppercase tracking-wider">
-                    Available                  </span>
+                    Available
+                  </span>
                 </div>
 
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -218,9 +242,3 @@ export default function Contact() {
     </>
   )
 }
-
-
-
-
-
-

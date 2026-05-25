@@ -40,7 +40,7 @@ export default function LoadingScreen() {
           >
             <p className="font-display font-bold text-2xl tracking-wider"
               style={{ color: 'var(--text-primary)' }}>
-              Syafa<span style={{ color: 'var(--text-muted)' }}>.</span>
+              Rafli<span style={{ color: 'var(--text-muted)' }}>.</span>
             </p>
             <p className="text-xs mt-1 tracking-widest uppercase"
               style={{ color: 'var(--text-muted)' }}>
